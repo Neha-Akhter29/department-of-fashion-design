@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jinnah University | Fashion & Design Programs</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f121f;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+}
+nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 40px;
+            background: rgba(5, 8, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 194, 28, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Premium Logo / University Heading */
+        .uni-logo {
+            display: flex;
+            flex-direction: column;
+        }
+        .uni-logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #ffcd6b, #fbbf24);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .uni-logo span {
+            font-size: 0.7rem;
+            color: #ffcd6b;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Hamburger button */
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 194, 28, 0.2);
+            border: 1px solid rgba(255, 194, 28, 0.5);
+            color: #fbbf24;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+
+        /* Navbar links - modern pill design */
+        .navbar {
+            display: flex;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 6px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 194, 28, 0.3);
+        }
+
+        .nav-item {
+            color: #f0f3fa;
+            cursor: pointer;
+            position: relative;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-item:hover {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        /* Premium Dropdown */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            background: rgba(18, 25, 45, 0.98);
+            backdrop-filter: blur(16px);
+            padding: 18px;
+            width: 270px;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            z-index: 1100;
+        }
+
+        .dropdown.active {
+            display: block;
+            animation: fadeInUp 0.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown h4 {
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            border-left: 3px solid #fbbf24;
+            padding-left: 10px;
+        }
+
+        .dropdown p, .dropdown li {
+            padding: 6px 0;
+            font-size: 0.85rem;
+            list-style: none;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #e2e8f0;
+        }
+
+        .dropdown li:hover, .dropdown p:hover {
+            color: #fbbf24;
+            transform: translateX(4px);
+        }
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+/* sophisticated background texture */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 15% 30%, rgba(93, 112, 149, 0.08) 2%, transparent 2.5%),
+                      radial-gradient(circle at 75% 70%, rgba(200, 180, 120, 0.05) 1.8%, transparent 2%);
+    background-size: 48px 48px, 38px 38px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* HERO SECTION - ENHANCED GLASSMORPHISM + GRADIENT + BACKGROUND IMAGE */
+.hero {
+    position: relative;
+    width: 100%;
+    /* Added background image as a overlay blend with gradient */
+    background: linear-gradient(135deg, rgba(20, 30, 55, 0.82), rgba(8, 12, 25, 0.78)), 
+                url('https://images.pexels.com/photos/965324/pexels-photo-965324.jpeg?auto=compress&cs=tinysrgb&w=1600');
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 90px 80px;
+    gap: 50px;
+    flex-wrap: wrap;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.25); /* subtle darkening for readability */
+}
+
+/* Glassmorphism effect and additional depth */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 194, 28, 0.15);
+    filter: blur(120px);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: rgba(100, 140, 200, 0.2);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Make sure text is highly readable over image */
+.hero-text {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(3px);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 36px;
+    padding: 12px 0 12px 12px;
+}
+
+.hero-text h1 {
+    font-size: 62px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff, #ffe4b5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 28px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.hero-text p {
+    color: rgba(255,255,245,0.95);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    max-width: 620px;
+    margin-bottom: 35px;
+    font-weight: 500;
+    backdrop-filter: blur(2px);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffc21c;
+    color: #0a0c18;
+    padding: 14px 32px;
+    border-radius: 60px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 12px 25px -8px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,200,0.5);
+    letter-spacing: 0.3px;
+}
+
+.home-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: #ffd966;
+    box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+    color: #000;
+}
+
+.hero-images {
+    flex: 1;
+    min-width: 320px;
+    border-radius: 42px;
+    overflow: hidden;
+    box-shadow: 0 35px 50px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.15);
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+.hero-images:hover {
+    transform: scale(1.01);
+}
+
+.hero-images img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.hero-images:hover img {
+    transform: scale(1.03);
+}
+
+/* BREADCRUMB - elegant separator */
+.breadcrumb {
+    background: rgba(20, 25, 40, 0.75);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    color: #cdd9ff;
+    border-bottom: 1px solid rgba(255,215,100,0.2);
+    border-top: 1px solid rgba(255,215,100,0.1);
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.breadcrumb span {
+    color: #ffcd4a;
+    font-weight: 600;
+}
+
+/* MAIN PROGRAMS LAYOUT CARD-LIKE */
+.program-container {
+    display: flex;
+    gap: 32px;
+    padding: 60px 80px;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* SIDEBAR - premium glass buttons */
+.sidebar {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(18, 22, 40, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 24px 20px;
+    border-radius: 48px;
+    height: fit-content;
+    border: 1px solid rgba(255, 215, 100, 0.2);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+}
+
+.sidebar button {
+    padding: 18px 22px;
+    border: none;
+    border-radius: 40px;
+    background: rgba(245, 245, 255, 0.08);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: #eef3ff;
+    text-align: left;
+    letter-spacing: -0.2px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,210,0.15);
+    font-family: 'Inter', sans-serif;
+}
+
+.sidebar button.active,
+.sidebar button:hover {
+    background: linear-gradient(105deg, #ffc21c, #ffda6e);
+    color: #0f121f;
+    box-shadow: 0 10px 18px -6px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,200,0.6);
+    transform: translateX(6px) scale(1.01);
+}
+
+.sidebar button.active {
+    font-weight: 800;
+    letter-spacing: -0.1px;
+}
+
+/* CONTENT card – modern, sleek */
+.content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(2px);
+    border-radius: 48px;
+    padding: 44px 52px;
+    box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255,255,255,0.7);
+    transition: all 0.3s;
+    border: 1px solid rgba(255,215,120,0.3);
+}
+
+.section {
+    display: none;
+    animation: fadeSlideUp 0.4s ease forwards;
+}
+
+.active-section {
+    display: block;
+}
+
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1f2b48, #2c3f60);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+    border-left: 6px solid #ffc21c;
+    padding-left: 24px;
+}
+
+.content p {
+    font-size: 1.2rem;
+    line-height: 1.65;
+    color: #1f2937;
+    font-weight: 450;
+    margin-bottom: 20px;
+}
+
+/* decorative program highlight card */
+.program-highlight {
+    margin-top: 28px;
+    background: #f7f3e8;
+    border-radius: 28px;
+    padding: 18px 24px;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #5a3e1b;
+    border-left: 4px solid #ffc21c;
+}
+
+/* responsive refinement */
+@media(max-width: 1250px) {
+    .hero {
+        padding: 60px 50px;
+    }
+    .hero-text h1 {
+        font-size: 52px;
+    }
+    .program-container {
+        padding: 50px 40px;
+    }
+    .content h2 {
+        font-size: 2.3rem;
+    }
+    .content p {
+        font-size: 1.07rem;
+    }
+}
+
+@media(max-width: 1000px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+        background-position: center 40%;
+    }
+    .hero-text h1 {
+        font-size: 48px;
+    }
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-text {
+        backdrop-filter: blur(4px);
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 32px;
+        padding: 16px;
+    }
+    .hero-images {
+        width: 100%;
+        max-width: 550px;
+    }
+    .hero-images img {
+        height: 320px;
+    }
+    .program-container {
+        flex-direction: column;
+        padding: 40px 30px;
+    }
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        background: rgba(18, 22, 40, 0.8);
+        border-radius: 60px;
+        padding: 20px 18px;
+    }
+    .sidebar button {
+        flex: 1 0 auto;
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 14px 12px;
+    }
+    .sidebar button.active,
+    .sidebar button:hover {
+        transform: translateY(-2px) scale(1.02);
+    }
+    .content {
+        padding: 32px 28px;
+    }
+    .content h2 {
+        font-size: 1.8rem;
+        padding-left: 18px;
+    }
+}
+
+@media(max-width: 680px) {
+    .hero {
+        padding: 40px 24px;
+        background-position: center 20%;
+    }
+    .hero-text h1 {
+        font-size: 38px;
+    }
+    .hero-text p {
+        font-size: 1rem;
+    }
+    .breadcrumb {
+        font-size: 0.7rem;
+        padding: 12px;
+    }
+    .program-container {
+        padding: 30px 20px;
+    }
+    .content h2 {
+        font-size: 1.6rem;
+        margin-bottom: 18px;
+    }
+    .content p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    .sidebar button {
+        font-size: 0.8rem;
+        padding: 12px 12px;
+    }
+}
+
+/* subtle floating decoration */
+.floating-accent {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(ellipse, #ffc21c30, transparent);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* new card style for extra info */
+.stats-badge {
+    margin-top: 30px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.badge-item {
+    background: rgba(0,0,0,0.03);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #2c3e50;
+    border: 1px solid #e2e8f0;
+    backdrop-filter: blur(4px);
+}
+
+/* Additional layer to improve text contrast over hero bg image */
+.hero-text br {
+    display: inline;
+}
+.footer-events {
+      text-align: center;
+      padding: 32px 20px;
+      background: #050a15c9;
+      margin-top: 40px;
+      border-top: 1px solid #ffc21c30;
+      font-size: 0.85rem;
+      color: #a5bbec;
+}
+</style>
+</head>
+<body>
+
+    <nav>
+    <div class="nav-container">
+        <div class="uni-logo">
+            <h1>JINNAH UNIVERSITY</h1>
+            <span>for Women — Dept. of Fashion & Design</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+
+        <div class="navbar" id="navbarMenu">
+          <div class="nav-item"><a href="depart.html">Home</a></div>
+            <div class="nav-item"><a href="about.html">About Us</a></div>
+            <div class="nav-item"><a href="programmes.html">Programmes</a></div>
+            <div class="nav-item"><a href="events.html">Events</a></div>
+             <div class="nav-item"><a href="admissions.html">Admission</a></div>
+             <div class="nav-item"><a href="contactus.html">Contact Us</a></div>
+           
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="floating-accent"></div>
+
+<!-- HERO refined with background image → fashion studio ambiance (high quality) -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Programmes<br>for the Future</h1>
+        <p>Empowering future leaders through creativity, critical thinking, and community impact.</p>
+    
+    </div>
+    <div class="hero-images">
+        <img src="https://images.stockcake.com/public/3/2/1/321873ee-9c37-4872-8ab5-290a0a8a7c19_large/fashion-design-class-stockcake.jpg" alt="Fashion design studio creative atmosphere">
+    </div>
+</section>
+
+<!-- BREADCRUMB with enhanced style -->
+<div class="breadcrumb">
+    <span>Jinnah University For Women</span> / <span>Department of Fashion & Design</span> / <span>BS Fashion Design</span> — <span style="color:#ffe1a0;">Excellence in Creative Education</span>
+</div>
+
+<!-- PROGRAMS SECTION -->
+<div class="program-container">
+    <div class="sidebar">
+        <button class="active" onclick="showSection('fashion', this)">
+             Bachelors of Fashion Merchandising Marketing
+        </button>
+        <button onclick="showSection('textile', this)">
+             Bachelors of Textile Design
+        </button>
+        <button onclick="showSection('design', this)">
+             Bachelors of Fashion Design
+        </button>
+    </div>
+
+    <div class="content">
+        <!-- FASHION MARKETING -->
+        <div class="section active-section" id="fashion">
+            <h2>Bachelors of Fashion Merchandising Marketing</h2>
+            <p>This program focuses on fashion business, merchandising strategies, consumer behavior, retail management, digital marketing, branding, and fashion promotion. Students learn how to manage fashion products and develop strong communication and marketing skills for the global fashion industry.</p>
+            <div class="stats-badge">
+                <div class="badge-item"> 4 Years Program</div>
+                <div class="badge-item"> Global Industry Exposure</div>
+                <div class="badge-item"> Internships with top brands</div>
+            </div>
+            <div class="program-highlight">
+                💡 Career paths: Fashion Buyer, Brand Manager, Visual Merchandiser, Digital Fashion Marketer
+            </div>
+        </div>
+
+        <!-- TEXTILE DESIGN -->
+        <div class="section" id="textile">
+            <h2>Bachelors of Textile Design</h2>
+            <p>The Textile Design program develops creativity and technical expertise in textile printing, weaving, surface ornamentation, fabric development, and textile innovation. Students explore modern textile technologies and sustainable design practices.</p>
+            <div class="stats-badge">
+                <div class="badge-item"> Studio Labs</div>
+                <div class="badge-item"> Sustainable Innovation</div>
+                <div class="badge-item"> Hand & Digital Print</div>
+            </div>
+            <div class="program-highlight">
+                🌱 Emerging focus: Eco-textiles, smart fabrics, cultural craft revival
+            </div>
+        </div>
+
+        <!-- FASHION DESIGN -->
+        <div class="section" id="design">
+            <h2>Bachelors of Fashion Design</h2>
+            <p>BS Fashion Design is a professional degree program that combines creativity, innovation, and technical skills in fashion illustration, garment construction, pattern making, digital fashion, and branding. Graduates can pursue careers as fashion designers, stylists, entrepreneurs, and creative directors.</p>
+            <div class="stats-badge">
+                <div class="badge-item"> Portfolio Development</div>
+                <div class="badge-item"> Atelier Workshops</div>
+                <div class="badge-item"> CLO 3D & Digital Fashion</div>
+            </div>
+            <div class="program-highlight">
+                🔥 Runway shows, industry mentors, and Fashion Week opportunities
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-events">
+  Jinnah University for Women — Department of Fashion & Design | Inspiring the Next Generation
+</div>
+
+<script>
+function showSection(id, element) {
+    // 1. hide all sections
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => {
+        section.classList.remove('active-section');
+    });
+    
+    // 2. show selected by id
+    const activeSection = document.getElementById(id);
+    if (activeSection) {
+        activeSection.classList.add('active-section');
+    }
+    
+    // 3. remove active class from all sidebar buttons
+    const buttons = document.querySelectorAll('.sidebar button');
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // 4. add active class to clicked button
+    if (element) {
+        element.classList.add('active');
+    }
+    
+    // Optional: smooth background update micro interaction
+    const contentDiv = document.querySelector('.content');
+    contentDiv.style.transform = 'scale(0.99)';
+    setTimeout(() => {
+        contentDiv.style.transform = '';
+    }, 150);
+}
+
+// add subtle hover focus on program container to keep modernity
+document.querySelectorAll('.sidebar button').forEach(btn => {
+    btn.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+        }
+    });
+});
+
+// ensure that active section is in sync if any redirected anchor
+window.addEventListener('DOMContentLoaded', () => {
+    // set default active fashion section if redirected but ensure underline
+    const defaultActive = document.querySelector('.sidebar button.active');
+    if (!defaultActive) {
+        const firstBtn = document.querySelector('.sidebar button');
+        if (firstBtn) {
+            firstBtn.classList.add('active');
+        }
+    }
+});
+</script>
+
+</body>
+</html>

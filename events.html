@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Events | JUW - Fashion Week, Thesis & Gallery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background: #0a0e1a;
+      line-height: 1.5;
+      color: #eef2ff;
+    }
+
+    nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px 40px;
+            background: rgba(5, 8, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 194, 28, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Premium Logo / University Heading */
+        .uni-logo {
+            display: flex;
+            flex-direction: column;
+        }
+        .uni-logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #ffcd6b, #fbbf24);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .uni-logo span {
+            font-size: 0.7rem;
+            color: #ffcd6b;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Hamburger button */
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 194, 28, 0.2);
+            border: 1px solid rgba(255, 194, 28, 0.5);
+            color: #fbbf24;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+
+        /* Navbar links - modern pill design */
+        .navbar {
+            display: flex;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 6px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 194, 28, 0.3);
+        }
+
+        .nav-item {
+            color: #f0f3fa;
+            cursor: pointer;
+            position: relative;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-item:hover {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        /* Premium Dropdown */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 48px;
+            left: 0;
+            background: rgba(18, 25, 45, 0.98);
+            backdrop-filter: blur(16px);
+            padding: 18px;
+            width: 270px;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            z-index: 1100;
+        }
+
+        .dropdown.active {
+            display: block;
+            animation: fadeInUp 0.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown h4 {
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            border-left: 3px solid #fbbf24;
+            padding-left: 10px;
+        }
+
+        .dropdown p, .dropdown li {
+            padding: 6px 0;
+            font-size: 0.85rem;
+            list-style: none;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #e2e8f0;
+        }
+
+        .dropdown li:hover, .dropdown p:hover {
+            color: #fbbf24;
+            transform: translateX(4px);
+        }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap');
+
+    /* dynamic gradient background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(255, 194, 28, 0.08), transparent 50%),
+                  radial-gradient(circle at 85% 70%, rgba(80, 120, 200, 0.1), transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* header with university branding + BACKGROUND IMAGE */
+    .events-header {
+      background: linear-gradient(125deg, rgba(0, 22, 46, 0.85), rgba(0, 35, 75, 0.88), rgba(0, 28, 58, 0.9)), 
+                  url('https://images.pexels.com/photos/965324/pexels-photo-965324.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+      padding: 50px 32px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid #ffc21c;
+      box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.25);
+    }
+
+    .events-header::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(#ffc21c30, transparent);
+      top: -100px;
+      right: -50px;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+
+    .events-header h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #ffdd99);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .events-header p {
+      color: #f0f4ff;
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .tag {
+      margin-top: 10px;
+    }
+    .btn-outline {
+      display: inline-block;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      padding: 8px 24px;
+      border-radius: 40px;
+      color: #ffdd99;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid #ffc21c80;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #ffc21c;
+      color: #0a0e1a;
+      border-color: #ffc21c;
+    }
+
+    /* event tab navigation — premium */
+    .event-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 32px 24px 20px;
+      background: rgba(10, 18, 30, 0.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,215,100,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .tab-btn {
+      background: rgba(20, 28, 45, 0.8);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      color: #eef3ff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,210,90,0.2);
+    }
+
+    .tab-btn i { font-style: normal; font-size: 1.2rem; }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(105deg, #ffc21c, #ffda6e);
+      color: #0a101f;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      border-color: #ffda88;
+      transform: translateY(-2px);
+    }
+
+    /* container for sections */
+    .events-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 0 32px 60px;
+    }
+
+    .event-section {
+      display: none;
+      animation: fadeScale 0.5s ease forwards;
+    }
+
+    .event-section.active {
+      display: block;
+    }
+
+    @keyframes fadeScale {
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* card grid design */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .event-card {
+      background: rgba(20, 26, 42, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1px solid rgba(255,215,120,0.25);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 20px 32px -12px rgba(0,0,0,0.4);
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffc21c;
+      box-shadow: 0 28px 36px -12px rgba(0,0,0,0.5);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .event-card:hover .card-img {
+      transform: scale(1.03);
+    }
+
+    .card-content {
+      padding: 24px 26px 28px;
+    }
+
+    .card-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffdd99;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .card-content p {
+      color: #cfdef5;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: rgba(255,194,28,0.15);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffda88;
+      border: 1px solid rgba(255,200,80,0.3);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .gallery-item {
+      background: rgba(15, 22, 38, 0.7);
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,215,100,0.2);
+      backdrop-filter: blur(5px);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      border-color: #ffc21c;
+      box-shadow: 0 20px 30px -12px black;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: 0.4s;
+      display: block;
+    }
+
+    
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      background: linear-gradient(125deg, #fff, #ffcd6b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      border-left: 6px solid #ffc21c;
+      padding-left: 22px;
+    }
+
+    .section-desc {
+      color: #b9c8ff;
+      margin-bottom: 32px;
+      font-size: 1.1rem;
+      max-width: 780px;
+    }
+
+    hr {
+      margin: 40px 0 20px;
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ffc21c80, transparent);
+    }
+
+    @media (max-width: 800px) {
+      .events-header h1 { font-size: 2.5rem; }
+      .section-title { font-size: 1.9rem; }
+      .cards-grid, .gallery-grid { gap: 24px; }
+      .event-tabs { gap: 12px; }
+      .tab-btn { padding: 10px 20px; font-size: 0.9rem; }
+      .events-container { padding: 0 20px 40px; }
+      .events-header {
+        background-position: center 30%;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .card-content h3 { font-size: 1.5rem; }
+      .section-title { font-size: 1.6rem; padding-left: 16px; }
+    }
+
+    .footer-events {
+      text-align: center;
+      padding: 32px 20px;
+      background: #050a15c9;
+      margin-top: 40px;
+      border-top: 1px solid #ffc21c30;
+      font-size: 0.85rem;
+      color: #a5bbec;
+    }
+  </style>
+</head>
+<body>
+
+    <nav>
+    <div class="nav-container">
+        <div class="uni-logo">
+            <h1>JINNAH UNIVERSITY</h1>
+            <span>for Women — Dept. of Fashion & Design</span>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+
+        <div class="navbar" id="navbarMenu">
+          <div class="nav-item"><a href="depart.html">Home</a></div>
+            <div class="nav-item"><a href="about.html">About Us</a></div>
+            <div class="nav-item"><a href="programmes.html">Programmes</a></div>
+            <div class="nav-item"><a href="events.html">Events</a></div>
+             <div class="nav-item"><a href="admissions.html">Admission</a></div>
+             <div class="nav-item"><a href="contactus.html">Contact Us</a></div>
+           
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header class="events-header">
+  <h1>Events & Showcases</h1>
+  <p>Celebrating creativity, innovation & academic excellence at Jinnah University for Women</p>
+  <div class="tag">
+  </div>
+</header>
+
+<div class="event-tabs">
+  <button class="tab-btn active" data-tab="fashion-week"> Fashion Week</button>
+  <button class="tab-btn" data-tab="thesis"> Thesis Display</button>
+  <button class="tab-btn" data-tab="gallery"> Creative Gallery</button>
+</div>
+
+<div class="events-container">
+  <!-- FASHION WEEK SECTION -->
+  <div id="fashion-week" class="event-section active">
+    <div class="section-title">🌟 JUW Fashion Week</div>
+    <div class="section-desc">Where vogue meets vision — annual fashion extravaganza featuring student collections, textile innovation, and runway spectacles.</div>
+    
+    <div class="cards-grid">
+      <div class="event-card">
+        <img class="card-img" src="runway.jpeg" alt="Runway show">
+        <div class="card-content">
+          <h3>Runway Premiere</h3>
+          <p>Graduating collection showcase by BS Fashion Design students. Theme: "Heritage Metamorphosis" blending traditional craft with modern silhouettes.</p>
+          <span class="date-badge"> March 2025</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <img class="card-img" src="text fusion.jpeg" alt="Textile art installation">
+        <div class="card-content">
+          <h3>Textile Fusion</h3>
+          <p>Interactive exhibition of sustainable textiles, digital printing, and handcrafted fabrics by Textile Design students.</p>
+          <span class="date-badge"> Live Draping</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <img class="card-img" src="atelier.jpeg" alt="Fashion design studio backstage">
+        <div class="card-content">
+          <h3>Designer's Atelier</h3>
+          <p>Behind the scenes: pattern making, embellishment workshops, and portfolio critiques with industry experts.</p>
+          <span class="date-badge"> Masterclass</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- additional image row: more dynamic -->
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 40px; justify-content: center;">
+      <img src="ex3.jpeg" style="border-radius: 28px; width: 250px; height: 160px; object-fit: cover; border: 1px solid #ffc21c60;" alt="fashion details">
+      <img src="ex2.jpeg" style="border-radius: 28px; width: 250px; height: 160px; object-fit: cover; border: 1px solid #ffc21c60;" alt="model walk">
+      <img src="ex.jpeg" style="border-radius: 28px; width: 250px; height: 160px; object-fit: cover; border: 1px solid #ffc21c60;" alt="garment closeup">
+    </div>
+  </div>
+
+  <!-- THESIS DISPLAY SECTION -->
+  <div id="thesis" class="event-section">
+    <div class="section-title">📚 Annual Thesis Display</div>
+    <div class="section-desc">Showcasing groundbreaking research, design dissertations, and capstone projects from the Department of Fashion & Design.</div>
+    
+    <div class="cards-grid">
+      <div class="event-card">
+        <img class="card-img" src="1.jpeg" alt="Thesis presentation board">
+        <div class="card-content">
+          <h3>Fashion Sustainability</h3>
+          <p>Research on zero-waste pattern cutting, upcycled textiles, and ethical supply chains — presented by senior students.</p>
+          <span class="date-badge">Research Symposium</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <img class="card-img" src="2.jpeg" alt="Fashion illustration thesis">
+        <div class="card-content">
+          <h3>Digital Fashion Futures</h3>
+          <p>Metaverse fashion, CLO 3D portfolios, and virtual garment simulation — merging tech and design.</p>
+          <span class="date-badge"> Innovation Lab</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <img class="card-img" src="3.jpeg" alt="Fashion merchandising thesis">
+        <div class="card-content">
+          <h3>Brand Incubation</h3>
+          <p>Merchandising & marketing theses focused on brand strategies, consumer psychology, and retail analytics.</p>
+          <span class="date-badge"> Capstone Projects</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cards-grid" style="margin-top: 20px;">
+      <div class="event-card">
+        <img class="card-img" src="4.jpeg" alt="Textile research thesis">
+        <div class="card-content">
+          <h3>Cultural Heritage Weaves</h3>
+          <p>Thesis on revival of Sindhi ajrak, handloom techniques, and regional craft documentation.</p>
+          <span class="date-badge">Ethnographic Study</span>
+        </div>
+      </div>
+      <div class="event-card">
+        <img class="card-img" src="5.jpeg" alt="Fashion design thesis collection">
+        <div class="card-content">
+          <h3>Avant-Garde Collection</h3>
+          <p>Experimental garment construction & wearable art pieces — physical thesis exhibition.</p>
+          <span class="date-badge"> Runway Thesis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY SECTION - CORRECTED WITH PROPER STRUCTURE -->
+  <div id="gallery" class="event-section">
+    <div class="section-title">🎨 Creative Gallery</div>
+    <div class="section-desc">Moments from fashion exhibitions, design workshops, cultural festivals, and campus life at JUW.</div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/17.jpeg" alt="Fashion show backstage">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/18.jpeg" alt="Textile workshop">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/15.jpeg" alt="Thesis presentation board display">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/13.jpeg" alt="Fashion illustration corner">
+        
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/6.jpeg" alt="Garment exhibition">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/4.jpeg" alt="Fashion design class">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/7.jpeg" alt="Cultural day celebration">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/8.jpeg" alt="Digital fashion lab">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/10.jpeg" alt="Fashion presentation">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/5.jpeg" alt="Textile art">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/2.jpeg" alt="Runway moment">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/1.jpeg" alt="Fashion design studio">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/9.jpeg" alt="Graduation showcase">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/11.jpeg" alt="Fashion styling">
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/12.jpeg" alt="Portfolio review">
+        
+      </div>
+      <div class="gallery-item">
+        <img class="gallery-img" src="gallery/14.jpeg" alt="Fashion show rehearsal">
+      </div>
+    </div>
+
+    <!-- extra highlight: fashion week gallery banner -->
+    <div style="margin-top: 50px; background: rgba(0,0,0,0.3); border-radius: 48px; padding: 20px; text-align: center; border: 1px solid #ffc21c40;">
+      <p style="font-size: 1.2rem; font-weight: 500;"> "Creativity is intelligence having fun" — Past Events at JUW shine with innovation </p>
+    </div>
+  </div>
+</div>
+
+<div class="footer-events">
+  Jinnah University for Women — Department of Fashion & Design | Inspiring the Next Generation
+</div>
+
+<script>
+  // tab switching logic
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = {
+    'fashion-week': document.getElementById('fashion-week'),
+    'thesis': document.getElementById('thesis'),
+    'gallery': document.getElementById('gallery')
+  };
+
+  function activateTab(tabId) {
+    // hide all sections
+    Object.values(sections).forEach(section => {
+      if (section) section.classList.remove('active');
+    });
+    // show selected
+    if (sections[tabId]) sections[tabId].classList.add('active');
+    // update active button style
+    tabs.forEach(btn => {
+      const btnTab = btn.getAttribute('data-tab');
+      if (btnTab === tabId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabValue = btn.getAttribute('data-tab');
+      if (tabValue) activateTab(tabValue);
+    });
+  });
+
+  // ensure default active on load
+  activateTab('fashion-week');
+</script>
+</body>
+</html>
